@@ -28,11 +28,11 @@ export class CategoriaService {
         return categoria;
     }
 
-    // 3. Buscar Categoria por Nome
-    async findByNome(nome: string): Promise<Categoria[]> {
+    // 3. Buscar Categoria por descricao
+    async findByDescricao(descricao: string): Promise<Categoria[]> {
         return await this.categoriaRepository.find({
             where: {
-                nome: ILike(`%${nome}%`)
+                descricao: ILike(`%${descricao}%`)
             }
         });
     }
